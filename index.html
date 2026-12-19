@@ -63,6 +63,11 @@ input[type=range]{width:100%;accent-color:var(--gl)}
 .thermo i{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(0deg,#4ade80,#fbbf24,#ef4444);transition:height .5s}
 .thermo.hot{animation:none}
 .rng{font-size:.85rem;color:var(--mut)}
+.sdg{border-top:5px solid var(--c);position:relative;overflow:hidden}
+.sdg .n{font:700 4.2rem/1 'JetBrains Mono',monospace;color:var(--c);display:block;animation:pulse 3s ease-in-out infinite}
+.sdg h3{color:#fff;font-size:1.05rem;margin:6px 0}
+.sdg::after{content:'';position:absolute;right:-30px;bottom:-30px;width:110px;height:110px;border-radius:50%;background:var(--c);opacity:.14}
+@keyframes pulse{50%{transform:scale(1.07);text-shadow:0 0 22px var(--c)}}
 /* nav */
 nav{position:fixed;bottom:0;left:0;right:0;height:calc(70px + env(safe-area-inset-bottom,0px));padding:0 18px env(safe-area-inset-bottom,0px);display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:9;background:linear-gradient(0deg,#0b0f13 60%,transparent)}
 .dots{display:flex;gap:8px}
@@ -137,6 +142,15 @@ nav .btn:disabled{opacity:.3;cursor:default}
 <div><div class="big" id="dr">−0.00°C</div><div>New temp: <b class="num" id="nt">–</b></div><div class="rng" id="rg"></div></div></div>
 </div></div>
 <p class="src">Illustrative estimate, not a prediction. Based on the 130-city study: average cooling 0.84°C (range 0.1 to 2.2°C); vegetation explains only part of it (R² = 0.2) · Abou Samra 2025. Next: validate with ENVI-met and field measurements.</p>
+</section>
+
+<section class="slide">
+<span class="tag">Global impact</span>
+<h2>Supporting the <em>UN Sustainable Development Goals</em></h2>
+<div class="grid">
+<div class="card sdg" style="--c:#f36d25"><span class="n">9</span><h3>Industry, Innovation and Infrastructure</h3><p>Open NASA data and AI turned into an innovative web tool for planners and students.</p></div>
+<div class="card sdg" style="--c:#f99d26"><span class="n">11</span><h3>Sustainable Cities and Communities</h3><p>Finds the hottest districts and guides greening and cooling in Egyptian cities.</p></div>
+<div class="card sdg" style="--c:#4c9f38"><span class="n">13</span><h3>Climate Action</h3><p>Backtested heat forecasts and a cooling simulator support local climate adaptation.</p></div></div>
 </section>
 
 <section class="slide">
