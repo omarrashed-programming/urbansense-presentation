@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UrbanSense AI – Capstone Presentation</title>
+<meta name="claude:search" content="Interactive animated slide deck for UrbanSense AI, a capstone project about mapping, forecasting and cooling urban heat in Egyptian cities. Navigate with arrow keys or buttons. Includes a working vegetation cooling simulator with a slider, city types and an estimated temperature range. Dark green theme.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0f13;--card:rgba(19,25,32,.78);--ink:#f8fafc;--mut:#94a3b8;--g:#329719;--gl:#4ade80;--line:rgba(50,151,25,.3);color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden}
+body{font:16px/1.6 'IBM Plex Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);
+background-image:linear-gradient(rgba(50,151,25,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(50,151,25,.06) 1px,transparent 1px);background-size:44px 44px;
+padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+.orb{position:fixed;border-radius:50%;filter:blur(120px);pointer-events:none}
+.o1{width:26rem;height:26rem;top:-6rem;right:-6rem;background:rgba(50,151,25,.25);animation:fl 13s ease-in-out infinite}
+.o2{width:24rem;height:24rem;bottom:-7rem;left:-5rem;background:rgba(16,185,129,.16);animation:fl 16s ease-in-out infinite reverse}
+@keyframes fl{50%{transform:translate(-30px,-34px)}}
+#bar{position:fixed;top:env(safe-area-inset-top,0);left:0;height:3px;background:linear-gradient(90deg,var(--g),var(--gl));width:0;transition:width .5s;z-index:9;box-shadow:0 0 12px var(--gl)}
+.slide{position:absolute;inset:env(safe-area-inset-top,0) 0 76px;padding:28px clamp(18px,6vw,90px);display:flex;flex-direction:column;justify-content:center;gap:18px;overflow-y:auto;opacity:0;visibility:hidden;transform:translateX(60px) scale(.98);transition:all .6s cubic-bezier(.16,1,.3,1)}
+.slide.active{opacity:1;visibility:visible;transform:none}
+.slide.past{transform:translateX(-60px) scale(.98)}
+.tag{font:600 12px 'JetBrains Mono',monospace;letter-spacing:.2em;color:var(--gl);text-transform:uppercase}
+h1{font-size:clamp(2rem,5.4vw,4rem);line-height:1.12;font-weight:700;max-width:16ch}
+h1 em,h2 em{font-style:normal;background:linear-gradient(90deg,#fff,var(--gl));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(1.6rem,3.6vw,2.6rem);font-weight:700;line-height:1.2}
+p,li{color:#cbd5e1}
+.src{font-size:.8rem;color:var(--mut)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;backdrop-filter:blur(12px);transition:transform .3s,border-color .3s,box-shadow .3s}
+.card:hover{transform:translateY(-5px);border-color:var(--gl);box-shadow:0 14px 36px -12px rgba(50,151,25,.5)}
+.big{font:700 clamp(2.2rem,5vw,3.6rem)/1.1 'JetBrains Mono',monospace;background:linear-gradient(90deg,#fff,var(--gl));-webkit-background-clip:text;background-clip:text;color:transparent}
+.card h3{font-size:1.05rem;margin-bottom:6px;color:#fff}
+.ico{font-size:1.8rem;display:block;margin-bottom:6px}
+.a>*{opacity:0;transform:translateY(24px)}
+.active.a>*,.slide.active .a>*{animation:up .7s cubic-bezier(.16,1,.3,1) forwards;animation-delay:calc(var(--i,0)*.12s + .15s)}
+.slide.active>*{animation:up .7s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i,0)*.1s + .1s)}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.btn{font:600 1rem 'IBM Plex Sans',sans-serif;padding:10px 20px;border-radius:12px;border:none;cursor:pointer;color:#061108;background:linear-gradient(135deg,var(--g),#22c55e);box-shadow:0 0 20px rgba(50,151,25,.4);text-decoration:none;display:inline-block;transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 28px rgba(74,222,128,.6)}
+.btn.o{background:rgba(50,151,25,.14);color:var(--gl);border:1px solid var(--line);box-shadow:none}
+.bar{height:12px;border-radius:99px;background:#16202a;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#fbbf24,#ef4444);transition:width 1.6s cubic-bezier(.16,1,.3,1)}
+.flow{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
+.flow .card{flex:1;min-width:170px}
+.arr{align-self:center;font-size:1.8rem;color:var(--gl);animation:nudge 1.2s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(7px)}}
+.num{font:700 1.4rem 'JetBrains Mono',monospace;color:var(--gl)}
+ul{padding-left:1.1rem;display:grid;gap:6px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+/* simulator */
+.sim{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}
+@media(max-width:820px){.sim{grid-template-columns:1fr}}
+#city{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;padding:10px;border-radius:16px;background:#080b0f;border:1px solid var(--line)}
+#city div{aspect-ratio:1;border-radius:5px;transition:background .7s,transform .4s;display:grid;place-items:center;font-size:clamp(.6rem,1.6vw,1rem)}
+#city div.tree{animation:pop .5s}
+@keyframes pop{0%{transform:scale(.3)}70%{transform:scale(1.2)}100%{transform:scale(1)}}
+.ctl{display:grid;gap:12px}
+label{font-size:.85rem;color:var(--mut);display:block}
+select{width:100%;font:inherit;padding:8px 12px;border-radius:10px;background:#0f151c;color:var(--ink);border:1px solid rgba(255,255,255,.15)}
+input[type=range]{width:100%;accent-color:var(--gl)}
+.res{display:flex;gap:14px;align-items:center}
+.thermo{width:30px;height:150px;border-radius:99px;background:#16202a;position:relative;overflow:hidden;flex:none;border:1px solid var(--line)}
+.thermo i{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(0deg,#4ade80,#fbbf24,#ef4444);transition:height .5s}
+.thermo.hot{animation:none}
+.rng{font-size:.85rem;color:var(--mut)}
+/* nav */
+nav{position:fixed;bottom:0;left:0;right:0;height:calc(70px + env(safe-area-inset-bottom,0px));padding:0 18px env(safe-area-inset-bottom,0px);display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:9;background:linear-gradient(0deg,#0b0f13 60%,transparent)}
+.dots{display:flex;gap:8px}
+.dots b{width:9px;height:9px;border-radius:50%;background:#2a3744;cursor:pointer;transition:.3s}
+.dots b.on{background:var(--gl);width:28px;border-radius:9px;box-shadow:0 0 10px var(--gl)}
+nav .btn{padding:8px 16px}
+nav .btn:disabled{opacity:.3;cursor:default}
+.hint{font-size:.75rem;color:var(--mut)}
+@media(max-width:560px){.hint{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+</style></head><body>
+<div class="orb o1"></div><div class="orb o2"></div><div id="bar"></div>
+
+<section class="slide active" style="align-items:flex-start">
+<span class="tag" style="--i:0">UrbanSense AI · Capstone</span>
+<h1 style="--i:1">Mapping, forecasting and <em>cooling</em> urban heat in Egyptian cities</h1>
+<p style="--i:2">An interactive heat map with built-in AI.</p>
+<div style="--i:3;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" onclick="go(1)">Start →</button><a class="btn o" href="https://urbansense-ten.vercel.app" target="_blank" rel="noopener">urbansense-ten.vercel.app</a></div>
+</section>
+
+<section class="slide">
+<span class="tag">The problem</span>
+<h2>Egypt's cities are getting <em>hotter</em></h2>
+<div class="grid">
+<div class="card"><div class="big"><span data-c="4.7" data-d="1" data-p="+">0</span>°C</div><p>Summer surface temperature in Greater Cairo, 1986 to 2017 (31.3 → 36.0°C)</p>
+<div class="bar" style="margin-top:12px"><i data-w="100"></i></div></div>
+<div class="card"><div class="big">−<span data-c="7.85" data-d="2">0</span>%</div><p>Urban green space across Egyptian cities, 2019 to 2023, after growing 116.63% since 2000</p></div>
+<div class="card"><div class="big">~<span data-c="5">0</span>°C</div><p>Bulaq al-Dakrour above its surroundings in the June 2022 heatwave</p></div></div>
+<p class="src">Sources: Abd-Elmabod et al. 2022 · Abou Samra 2025 · Arup via EnterpriseAM 2025</p>
+</section>
+
+<section class="slide">
+<span class="tag">The prototype</span>
+<h2>An interactive heat map with <em>built-in AI</em></h2>
+<div class="grid">
+<div class="card"><span class="ico">🗺️</span><h3>Heat map</h3><p>Click anywhere in Egypt. MODIS surface temperature and vegetation (NDVI) layers from NASA GIBS, with a date picker.</p></div>
+<div class="card"><span class="ico">📈</span><h3>Trend and forecast</h3><p>Summer temperatures 2001 to 2025 from NASA POWER, a trend line, and forecasts up to 2040.</p></div>
+<div class="card"><span class="ico">🔥</span><h3>District hotspots</h3><p>Hottest districts in Cairo, Alexandria, Mansoura, Assiut, Luxor and Aswan, ranked from 1 km MODIS imagery.</p></div>
+<div class="card"><span class="ico">✨</span><h3>AI analysis and chat</h3><p>Gemini turns the data into a plain-language summary and water-saving cooling ideas.</p></div></div>
+</section>
+
+<section class="slide">
+<span class="tag">How it works</span>
+<h2>From a click to a <em>recommendation</em></h2>
+<div class="flow">
+<div class="card"><div class="num">1 · Select</div><p>Click the map or pick a city</p></div><span class="arr">→</span>
+<div class="card"><div class="num">2 · Fetch</div><p>Flask backend pulls NASA POWER and MODIS data</p></div><span class="arr">→</span>
+<div class="card"><div class="num">3 · Model</div><p>Linear trend, forecast and a 5-year backtest</p></div><span class="arr">→</span>
+<div class="card"><div class="num">4 · Explain</div><p>Gemini writes the analysis and answers questions</p></div></div>
+<p class="src">Stack: Leaflet map · Flask · NASA POWER (≈50 km) · NASA GIBS MODIS (1 km) · Gemini</p>
+</section>
+
+<section class="slide">
+<span class="tag">Reliability</span>
+<h2>Honest about <em>uncertainty</em></h2>
+<div class="grid">
+<div class="card"><h3>✅ What the tool does</h3><ul><li>Backtests the forecast on the last 5 years against a simple baseline</li><li>Shows the model error next to every forecast</li><li>Tells the AI not to invent numbers and to flag weak forecasts</li></ul></div>
+<div class="card"><h3>⚠️ Known limits</h3><ul><li>Climate data is ≈50 km, so forecasts are regional, not per district</li><li>District positions are approximate</li><li>Surface temperature is not air temperature</li></ul></div></div>
+</section>
+
+<section class="slide" id="simSlide">
+<span class="tag">Future work · Try it</span>
+<h2>Vegetation <em>Cooling Simulator</em></h2>
+<div class="sim">
+<div><div id="city"></div><p class="src" style="margin-top:8px">🟧 hot built-up blocks · 🟩 vegetation. Move the slider to add green cover.</p></div>
+<div class="card ctl">
+<div><label>City type (cooling effect from the 130-city study)</label><select id="ct"></select></div>
+<div><label>Current surface temperature: <b id="bv">38</b>°C</label><input type="range" id="bt" min="30" max="46" step="0.5" value="38"></div>
+<div><label>Added vegetation cover: <b id="vv">+20</b>%</label><input type="range" id="vg" min="0" max="50" step="1" value="20"></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn o" onclick="setV(10)">+10%</button><button class="btn o" onclick="setV(20)">+20%</button><button class="btn o" onclick="setV(40)">+40%</button><button class="btn" id="pl">▶ Play</button></div>
+<div class="res"><div class="thermo"><i id="th"></i></div>
+<div><div class="big" id="dr">−0.00°C</div><div>New temp: <b class="num" id="nt">–</b></div><div class="rng" id="rg"></div></div></div>
+</div></div>
+<p class="src">Illustrative estimate, not a prediction. Based on the 130-city study: average cooling 0.84°C (range 0.1 to 2.2°C); vegetation explains only part of it (R² = 0.2) · Abou Samra 2025. Next: validate with ENVI-met and field measurements.</p>
+</section>
+
+<section class="slide">
+<span class="tag">Takeaways</span>
+<h2>From data to <em>decisions</em></h2>
+<div class="card" style="max-width:520px"><div class="big">−<span data-c="7.85" data-d="2">0</span>%</div><p>Urban green space lost across Egyptian cities from 2019 to 2023, right after growing 116.63%</p></div>
+<ul><li>Open NASA data and AI make heat visible, city by city</li><li>Forecasts are backtested and their limits are stated</li><li>Next: simulate how much greenery cools a neighborhood</li></ul>
+<div><a class="btn" href="https://urbansense-ten.vercel.app" target="_blank" rel="noopener">Try the prototype ↗</a></div>
+</section>
+
+<nav><button class="btn o" id="pv">←</button><div class="dots" id="dots"></div><span class="hint">← → keys / swipe</span><button class="btn" id="nx">→</button></nav>
+
+<script>
+const S=[...document.querySelectorAll('.slide')],D=document.getElementById('dots');let cur=0;
+S.forEach((_,i)=>{const b=document.createElement('b');b.onclick=()=>go(i);D.append(b)});
+function count(el){const t=+el.dataset.c,d=+el.dataset.d||0,p=el.dataset.p||'',s=performance.now();
+(function f(n){const k=Math.min((n-s)/1400,1),e=1-Math.pow(1-k,3);el.textContent=p+(t*e).toFixed(d);if(k<1)requestAnimationFrame(f)})(s)}
+function go(n){if(n<0||n>=S.length)return;cur=n;
+S.forEach((s,i)=>{s.classList.toggle('active',i==n);s.classList.toggle('past',i<n);s.scrollTop=0});
+[...D.children].forEach((b,i)=>b.classList.toggle('on',i==n));
+document.getElementById('bar').style.width=((n+1)/S.length*100)+'%';
+document.getElementById('pv').disabled=n==0;document.getElementById('nx').disabled=n==S.length-1;
+S[n].querySelectorAll('[data-c]').forEach(count);
+S[n].querySelectorAll('[data-w]').forEach(b=>{b.style.width=0;setTimeout(()=>b.style.width=b.dataset.w+'%',300)});
+if(n!=5)stop()}
+pv.onclick=()=>go(cur-1);nx.onclick=()=>go(cur+1);
+addEventListener('keydown',e=>{if(e.target.tagName=='INPUT'||e.target.tagName=='SELECT')return;
+if(['ArrowRight','PageDown',' '].includes(e.key))go(cur+1);if(['ArrowLeft','PageUp'].includes(e.key))go(cur-1);if(e.key=='Home')go(0);if(e.key=='End')go(S.length-1)});
+let x0;addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>70&&!e.target.closest('input,#city'))go(cur+(d<0?1:-1))},{passive:true});
+
+/* Simulator */
+const TYPES={avg:['Average Egyptian city (0.84°C)',.84],giant:['Giant city, >10M people (1.14°C)',1.14],newc:['New city (1.47°C)',1.47],old:['Old city (0.88°C)',.88],south:['Upper Egypt, south (0.42°C)',.42]};
+ct.innerHTML=Object.entries(TYPES).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');
+const N=84,START=.15;let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const order=[...Array(N).keys()].sort(()=>rnd()-.5),jit=[...Array(N)].map(()=>(rnd()-.5)*10);
+const cells=[];for(let i=0;i<N;i++){const d=document.createElement('div');city.append(d);cells.push(d)}
+const g=d=>d*(1-d/200)/18; /* diminishing returns, 1.0 at +20% */
+let shown=0;
+function upd(){
+ const d=+vg.value,T=+bt.value,m=TYPES[ct.value][1]*g(d),lo=m*.1/.84,hi=m*2.2/.84,nT=T-m;
+ vv.textContent='+'+d;bv.textContent=T;
+ dr.textContent='−'+m.toFixed(2)+'°C';nt.textContent=nT.toFixed(1)+'°C';
+ rg.textContent=`Likely range: −${lo.toFixed(2)} to −${hi.toFixed(2)}°C`;
+ th.style.height=Math.max(5,Math.min(100,(nT-30)/16*100))+'%';
+ const base=Math.round(N*START),add=Math.round(N*d/100),green=base+add,t=Math.max(0,Math.min(1,(nT-30)/16));
+ order.forEach((c,k)=>{const el=cells[c],isG=k<green;
+  if(isG){const was=el.dataset.g=='1';el.style.background=`hsl(${130+jit[c]},55%,${30+jit[c]/2}%)`;
+   if(!was){el.dataset.g=1;el.textContent=k>=base?'🌳':'';if(k>=base){el.classList.remove('tree');void el.offsetWidth;el.classList.add('tree')}}}
+  else{el.dataset.g=0;el.textContent='';el.classList.remove('tree');el.style.background=`hsl(${52-52*t+jit[c]*.6},90%,${45+jit[c]/3}%)`}});
+}
+[ct,bt,vg].forEach(e=>e.oninput=upd);
+function setV(v){vg.value=v;upd()}
+let tm;function stop(){clearInterval(tm);tm=null;if(window.pl)pl.textContent='▶ Play'}
+pl.onclick=()=>{if(tm)return stop();pl.textContent='⏸ Pause';vg.value=0;let dir=1;
+ tm=setInterval(()=>{let v=+vg.value+dir;if(v>=50)dir=-1;if(v<=0)dir=1;vg.value=v;upd()},90)};
+upd();go(0);
+</script></body></html>
