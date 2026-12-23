@@ -104,10 +104,10 @@ nav .btn:disabled{opacity:.3;cursor:default}
 <span class="tag">The prototype</span>
 <h2>An interactive heat map with <em>built-in AI</em></h2>
 <div class="grid">
-<div class="card"><span class="ico">🗺️</span><h3>Heat map</h3><p>Click anywhere in Egypt. MODIS surface temperature and vegetation (NDVI) layers from NASA GIBS, with a date picker.</p></div>
-<div class="card"><span class="ico">📈</span><h3>Trend and forecast</h3><p>Summer temperatures 2001 to 2025 from NASA POWER, a trend line, and forecasts up to 2040.</p></div>
-<div class="card"><span class="ico">🔥</span><h3>District hotspots</h3><p>Hottest districts in Cairo, Alexandria, Mansoura, Assiut, Luxor and Aswan, ranked from 1 km MODIS imagery.</p></div>
-<div class="card"><span class="ico">✨</span><h3>AI analysis and chat</h3><p>Gemini turns the data into a plain-language summary and water-saving cooling ideas.</p></div></div>
+<div class="card"><h3>Heat map</h3><p>Click anywhere in Egypt. MODIS surface temperature and vegetation (NDVI) layers from NASA GIBS, with a date picker.</p></div>
+<div class="card"><h3>Trend and forecast</h3><p>Summer temperatures 2001 to 2025 from NASA POWER, a trend line, and forecasts up to 2040.</p></div>
+<div class="card"><h3>District hotspots</h3><p>Hottest districts in Cairo, Alexandria, Mansoura, Assiut, Luxor and Aswan, ranked from 1 km MODIS imagery.</p></div>
+<div class="card"><h3>AI analysis and chat</h3><p>Gemini turns the data into a plain-language summary and water-saving cooling ideas.</p></div></div>
 </section>
 
 <section class="slide">
@@ -125,15 +125,15 @@ nav .btn:disabled{opacity:.3;cursor:default}
 <span class="tag">Reliability</span>
 <h2>Honest about <em>uncertainty</em></h2>
 <div class="grid">
-<div class="card"><h3>✅ What the tool does</h3><ul><li>Backtests the forecast on the last 5 years against a simple baseline</li><li>Shows the model error next to every forecast</li><li>Tells the AI not to invent numbers and to flag weak forecasts</li></ul></div>
-<div class="card"><h3>⚠️ Known limits</h3><ul><li>Climate data is ≈50 km, so forecasts are regional, not per district</li><li>District positions are approximate</li><li>Surface temperature is not air temperature</li></ul></div></div>
+<div class="card"><h3>What the tool does</h3><ul><li>Backtests the forecast on the last 5 years against a simple baseline</li><li>Shows the model error next to every forecast</li><li>Tells the AI not to invent numbers and to flag weak forecasts</li></ul></div>
+<div class="card"><h3>Known limits</h3><ul><li>Climate data is ≈50 km, so forecasts are regional, not per district</li><li>District positions are approximate</li><li>Surface temperature is not air temperature</li></ul></div></div>
 </section>
 
 <section class="slide" id="simSlide">
 <span class="tag">Future work · Try it</span>
 <h2>Vegetation <em>Cooling Simulator</em></h2>
 <div class="sim">
-<div><div id="city"></div><p class="src" style="margin-top:8px">🟧 hot built-up blocks · 🟩 vegetation. Move the slider to add green cover.</p></div>
+<div><div id="city"></div><p class="src" style="margin-top:8px"><i style="display:inline-block;width:11px;height:11px;border-radius:3px;background:#e8730c;vertical-align:-1px;margin-right:5px"></i>hot built-up blocks &nbsp;·&nbsp; <i style="display:inline-block;width:11px;height:11px;border-radius:3px;background:#2f8f3a;vertical-align:-1px;margin-right:5px"></i>vegetation. Move the slider to add green cover.</p></div>
 <div class="card ctl">
 <div><label>City type (cooling effect from the 130-city study)</label><select id="ct"></select></div>
 <div><label>Current surface temperature: <b id="bv">38</b>°C</label><input type="range" id="bt" min="30" max="46" step="0.5" value="38"></div>
